@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaiden Template, galeri coffee shop</title>
+<meta name="description" content="Galeri lima template coffee shop HTML dan Tailwind.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#171717',paper:'#f5f5f4',accent:'#b5541e',muted:'#525252'},fontFamily:{sans:['Helvetica Neue','Arial','system-ui','sans-serif'],display:['Helvetica Neue','Arial','system-ui','sans-serif']}}}}</script>
+<style>
+html{scroll-behavior:smooth} body{overflow-x:clip}
+:focus-visible{outline:3px solid #b5541e;outline-offset:3px}
+.reveal{animation:muncul .6s ease both}
+@keyframes muncul{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} .reveal{opacity:1;transform:none} *{animation:none!important;transition:none!important}}
+@media print{header,footer,.tanpa-cetak{display:none} body{background:#fff;color:#000}}
+</style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased">
+<a href="#isi" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-accent focus:text-white focus:px-4 focus:py-2">Lewati ke isi</a>
+<header class="border-b border-neutral-300"><div class="mx-auto max-w-6xl px-5 py-5"><p class="font-bold">Gaiden Template</p></div></header>
+<main id="isi" class="mx-auto max-w-6xl px-5 py-14">
+<h1 class="text-5xl font-black tracking-tight md:text-7xl">Coffee shop</h1>
+<p class="mt-5 max-w-2xl text-lg text-neutral-600">Lima template HTML dan Tailwind siap disalin. Semua kedai di dalamnya contoh fiktif. Pilih gaya yang paling dekat dengan kedai Anda, lalu ganti teks, menu, harga, dan foto mengikuti README.</p>
+<div class="mt-12 grid gap-6 md:grid-cols-2"><article class="border border-neutral-300 bg-white"><img src="https://picsum.photos/seed/gaiden-kopi-01/900/520" alt="Pratinjau contoh Roastery" width="900" height="520" loading="lazy" class="w-full object-cover"><div class="p-6"><h2 class="text-2xl font-bold">Roastery</h2><p class="mt-2 text-neutral-600">Krem, indigo, dan rust. Biji mingguan, papan minuman, refill, cupping. Mengikuti referensi terpilih.</p><a href="template-01/index.html" class="mt-5 inline-block bg-neutral-900 px-5 py-2.5 font-semibold text-white">Buka template-01</a></div></article><article class="border border-neutral-300 bg-white"><img src="https://picsum.photos/seed/gaiden-kopi-02/900/520" alt="Pratinjau contoh Kedai kopi pagi" width="900" height="520" loading="lazy" class="w-full object-cover"><div class="p-6"><h2 class="text-2xl font-bold">Kedai kopi pagi</h2><p class="mt-2 text-neutral-600">Kuning mentega dan cokelat. Menu papan sarapan dan paket pagi.</p><a href="template-02/index.html" class="mt-5 inline-block bg-neutral-900 px-5 py-2.5 font-semibold text-white">Buka template-02</a></div></article><article class="border border-neutral-300 bg-white"><img src="https://picsum.photos/seed/gaiden-kopi-03/900/520" alt="Pratinjau contoh Slow bar specialty" width="900" height="520" loading="lazy" class="w-full object-cover"><div class="p-6"><h2 class="text-2xl font-bold">Slow bar specialty</h2><p class="mt-2 text-neutral-600">Gelap arang dan tembaga. Metode seduh dan biji berganti tiap bulan.</p><a href="template-03/index.html" class="mt-5 inline-block bg-neutral-900 px-5 py-2.5 font-semibold text-white">Buka template-03</a></div></article><article class="border border-neutral-300 bg-white"><img src="https://picsum.photos/seed/gaiden-kopi-04/900/520" alt="Pratinjau contoh Kopi asal petani" width="900" height="520" loading="lazy" class="w-full object-cover"><div class="p-6"><h2 class="text-2xl font-bold">Kopi asal petani</h2><p class="mt-2 text-neutral-600">Hijau daun dan krem. Asal biji, proses, dan langganan.</p><a href="template-04/index.html" class="mt-5 inline-block bg-neutral-900 px-5 py-2.5 font-semibold text-white">Buka template-04</a></div></article><article class="border border-neutral-300 bg-white"><img src="https://picsum.photos/seed/gaiden-kopi-05/900/520" alt="Pratinjau contoh Kedai retro" width="900" height="520" loading="lazy" class="w-full object-cover"><div class="p-6"><h2 class="text-2xl font-bold">Kedai retro</h2><p class="mt-2 text-neutral-600">Merah dan krem. Menu klasik, paket nongkrong, acara mingguan.</p><a href="template-05/index.html" class="mt-5 inline-block bg-neutral-900 px-5 py-2.5 font-semibold text-white">Buka template-05</a></div></article></div>
+</main>
+<footer class="border-t border-neutral-300"><div class="mx-auto max-w-6xl px-5 py-8 text-sm text-neutral-600">Gaiden Template, lisensi MIT. Formulir di tiap template contoh dan belum mengirim apa pun.</div></footer>
+<script>
+// Animasi muncul saat section masuk layar. Tanpa JS isi tetap terbaca,
+// class reveal hanya ditambah dari sini.
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('reveal'); io.unobserve(e.target); } }), {threshold: 0.12});
+  document.querySelectorAll('section, article').forEach(el => { io.observe(el); });
+}
+// Formulir contoh: tidak mengirim apa pun. Hubungkan ke Formspree, Netlify
+// Forms, atau API sendiri seperti dijelaskan di README.
+document.querySelectorAll('form[data-contoh]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const p = f.querySelector('[data-pesan]'); if (p) p.textContent = 'Formulir contoh ini belum terhubung. Lihat README untuk menghubungkannya.';
+}));
+</script>
+</body>
+</html>
